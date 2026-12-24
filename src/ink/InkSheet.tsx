@@ -14,6 +14,9 @@ const PAPERS: { value: Paper; label: string }[] = [
   { value: "plain", label: "Uni" }, { value: "ruled", label: "Ligné" }, { value: "dots", label: "Points" }, { value: "grid", label: "Carreaux" },
 ];
 
+// Canvas en rendu CPU : accéléré par le GPU, WebKitGTK peut laisser une bande jamais rafraîchie.
+const context = (el: HTMLCanvasElement) => el.getContext("2d", { willReadFrequently: true })!;
+
 export default function InkSheet({ id, settings, onClose, onSaved }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const cache = useRef(document.createElement("canvas"));
@@ -55,7 +58,7 @@ export default function InkSheet({ id, settings, onClose, onSaved }: Props) {
   const show = () => {
     const el = canvas.current;
     if (!el) return;
-    const ctx = el.getContext("2d")!;
+    const ctx = context(el);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.drawImage(cache.current, 0, 0);
     if (active.current && active.current !== "eraser") {
@@ -70,11 +73,10 @@ export default function InkSheet({ id, settings, onClose, onSaved }: Props) {
     if (!el || !el.clientWidth) return;
     const width = Math.round(el.clientWidth * devicePixelRatio);
     const height = Math.round(el.clientHeight * devicePixelRatio);
-    if (el.width !== width || el.height !== height) {
-      el.width = cache.current.width = width;
-      el.height = cache.current.height = height;
-    }
-    const ctx = cache.current.getContext("2d")!;
+    // Réaffecter la taille, même identique, vide le canvas et force à le repeindre en entier.
+    el.width = cache.current.width = width;
+    el.height = cache.current.height = height;
+    const ctx = context(cache.current);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = SHEET;
     ctx.fillRect(0, 0, width, height);
