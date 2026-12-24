@@ -1,0 +1,16 @@
+# Construit par la CI à partir du binaire déjà compilé.
+pkgname=marge
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Notes avec correction dans la marge et feuille manuscrite"
+arch=('x86_64')
+url="https://github.com/Chrlstopher-c/marge"
+depends=('webkit2gtk-4.1' 'gtk3' 'hunspell-fr' 'hunspell-en_us' 'languagetool')
+optdepends=('pandoc-cli: export DOCX et PDF' 'typst: export PDF')
+options=('!strip' '!debug')
+
+package() {
+  install -Dm755 "$startdir/marge" "$pkgdir/usr/bin/marge"
+  install -Dm644 "$startdir/marge.desktop" "$pkgdir/usr/share/applications/marge.desktop"
+  install -Dm644 "$startdir/marge.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/marge.svg"
+}

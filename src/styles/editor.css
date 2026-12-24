@@ -1,0 +1,75 @@
+.cm-editor { height: 100%; color: var(--ink); }
+.cm-editor.cm-focused { outline: none; }
+.cm-scroller { font: var(--size)/32px var(--text) !important; }
+.cm-content { padding: 26px 0 40vh !important; caret-color: var(--ink); }
+/* La réglure court sur toute la feuille ; seul le texte est borné, par la marge intérieure. */
+.cm-line { --lead: 30px; position: relative; padding: 0 max(clamp(20px, 5%, 52px), calc(100% - 780px)) 0 var(--lead) !important; }
+.no-margin .cm-line { --lead: max(24px, calc(50% - 390px)); }
+.no-margin .drawing { padding-left: max(24px, calc(50% - 390px)); }
+.ruled .cm-line { background-image: repeating-linear-gradient(transparent 0 31px, var(--rule) 31px 32px); }
+.cm-cursor { border-left: 2px solid var(--ink) !important; margin-left: -1px; }
+.cm-selectionBackground { background: var(--selection) !important; }
+.cm-placeholder { color: var(--faint); font-style: italic; }
+
+/* La marge et ses remarques */
+.cm-gutters { background: transparent !important; border: 0 !important; border-right: 1.5px solid var(--margin-line) !important; }
+.cm-margin { width: 184px; }
+.cm-gutterElement { overflow: hidden; }
+.mnote { display: flex; flex-direction: column; align-items: flex-end; padding: 0 8px 0 6px; }
+.mnote button { flex: none; max-width: 168px; height: 32px; overflow: hidden; padding: 0 7px; border-radius: var(--r-s); color: var(--red); font: 600 20px/32px var(--hand); text-overflow: ellipsis; white-space: nowrap; }
+.mnote button.grammar { color: var(--amber); }
+.mnote button:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+.cm-lintRange-error, .cm-lintRange-warning { background-image: none !important; text-decoration: underline wavy var(--red) 1.3px; text-underline-offset: 6px; text-decoration-skip-ink: none; }
+.cm-lintRange-warning { text-decoration-color: var(--amber); }
+
+/* Markdown rendu en direct */
+.cm-line.cm-h { letter-spacing: -0.012em; }
+.cm-line.cm-h1 { font: 600 32px/64px var(--title); letter-spacing: -0.022em; }
+.cm-line.cm-h2 { font: 600 23px/32px var(--title); }
+.cm-line:is(.cm-h3, .cm-h4, .cm-h5, .cm-h6) { font: 650 18px/32px var(--title); }
+.ruled .cm-line.cm-h1 { background-image: linear-gradient(transparent calc(100% - 1px), var(--rule) calc(100% - 1px)); }
+.cm-line.cm-quote { padding-left: calc(var(--lead) + 20px) !important; color: var(--ink-2); font-style: italic; }
+.cm-line.cm-quote::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--lead) + 1px); width: 3px; background: var(--margin-line); }
+.ruled .cm-line.cm-codeblock, .cm-line.cm-codeblock { background: var(--hover); font: 14px/32px var(--mono); }
+.cm-code { padding: 2px 5px; border-radius: 5px; background: var(--hover); font: 0.85em var(--mono); }
+.cm-link, .cm-link * { color: var(--blue) !important; }
+.cm-link { text-decoration: underline 1px color-mix(in srgb, var(--blue) 45%, transparent); text-underline-offset: 5px; }
+.cm-tag { padding: 2px 9px; border-radius: 99px; background: var(--hover-2); color: var(--ink-2); font: 600 0.78em var(--ui); }
+.cm-bullet { display: inline-block; width: 0.6em; }
+.cm-bullet::after { content: "•"; color: var(--muted); }
+/* « middle » : WebKit calcule la ligne de base d'un bouton autrement dès qu'il a un contenu. */
+.cm-task { position: relative; top: -1.5px; display: inline-block; width: 18px; height: 18px; margin-right: 3px; border: 1.6px solid var(--faint); border-radius: 6px; vertical-align: middle; transition: background 0.15s, border-color 0.15s; }
+.cm-task:hover { border-color: var(--ink-2); }
+.cm-task.done { background: var(--green); border-color: var(--green); }
+.cm-task.done::after { content: ""; position: absolute; top: 1.5px; left: 5px; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.cm-done { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--faint); }
+.cm-hr { display: inline-block; width: 100%; height: 1px; background: var(--line-2); vertical-align: middle; }
+
+.drawing { display: flex; align-items: flex-start; gap: 6px; padding: 14px 12px 14px 30px; line-height: 0; }
+.drawing-open { flex: 0 1 640px; min-width: 0; min-height: 50px; overflow: hidden; border-radius: var(--r-l); border: 1px solid var(--line-2); background: #fdfcf8; box-shadow: var(--shadow-1); color: #62668a; font: 600 19px/50px var(--hand); transition: box-shadow 0.2s; }
+.drawing-open:hover { box-shadow: var(--shadow-2); }
+.drawing-open img { display: block; width: 100%; }
+.drawing-remove { flex: none; width: 28px; height: 28px; border-radius: var(--r-s); color: var(--muted); font: 20px/28px var(--ui); opacity: 0; }
+.drawing:hover .drawing-remove, .drawing-remove:focus-visible { opacity: 1; }
+.drawing-remove:hover { background: var(--hover); color: var(--red); }
+
+/* Bulles : correction et menu « / » */
+.cm-tooltip { overflow: hidden; border: 1px solid var(--line) !important; border-radius: var(--r-l) !important; background: var(--raised) !important; box-shadow: var(--shadow-3); color: var(--ink); }
+.cm-diagnostic { max-width: 420px; padding: 11px 13px 8px !important; border-left: 0 !important; font: 13px/1.5 var(--ui); white-space: normal; }
+.cm-diagnostic + .cm-diagnostic { border-top: 1px solid var(--line); }
+.cm-diagnosticText { display: block; margin-bottom: 9px; }
+.cm-diagnosticSource { display: none; }
+.cm-diagnosticAction { height: 28px; margin: 0 6px 4px 0 !important; padding: 0 11px !important; border-radius: var(--r-s) !important; background: var(--ink) !important; color: var(--on-ink) !important; font: 600 13px var(--ui) !important; }
+.cm-diagnosticAction.quiet { background: var(--hover) !important; color: var(--ink-2) !important; font-weight: 500 !important; }
+/* CodeMirror impose monospace et 10em de haut avec un sélecteur plus fort que le nôtre. */
+.cm-tooltip.cm-tooltip-autocomplete > ul { min-width: 280px; max-height: min(360px, 55vh) !important; padding: 6px; font-family: var(--ui) !important; font-size: 13.5px; }
+.cm-tooltip.cm-tooltip-autocomplete > ul > li { display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 10px 0 6px !important; border-radius: var(--r-s); }
+.cm-tooltip.cm-tooltip-autocomplete > ul > li[aria-selected] { background: var(--hover-2) !important; color: var(--ink) !important; }
+.slash-glyph { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 7px; background: var(--raised); border: 1px solid var(--line); box-shadow: var(--shadow-1); color: var(--ink-2); font: 650 11.5px var(--ui); }
+.cm-completionLabel { flex: 1; font-weight: 540; }
+.cm-completionDetail { color: var(--faint); font: 12px var(--mono); }
+
+@media (max-width: 1000px) {
+  .cm-margin { width: 122px; }
+  .mnote button { max-width: 110px; font-size: 18px; }
+}

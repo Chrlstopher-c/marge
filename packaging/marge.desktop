@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Marge
+Comment=Notes avec correction dans la marge
+Comment[en]=Notes with corrections in the margin
+Exec=marge
+Icon=marge
+Terminal=false
+Categories=Office;TextEditor;
+Keywords=notes;markdown;carnet;manuscrit;
+StartupWMClass=marge

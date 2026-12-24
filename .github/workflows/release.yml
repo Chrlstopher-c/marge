@@ -1,0 +1,48 @@
+name: release
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: true
+
+jobs:
+  arch:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    steps:
+      - name: Dépendances
+        run: >
+          pacman -Syu --noconfirm --needed git github-cli rust nodejs npm webkit2gtk-4.1 gtk3
+          librsvg openssl hunspell-fr hunspell-en_us
+      - uses: actions/checkout@v4
+      - name: Construire
+        run: |
+          npm ci
+          cargo test --locked --manifest-path src-tauri/Cargo.toml
+          npx tauri build --no-bundle
+      - name: Empaqueter
+        run: |
+          cp src-tauri/target/release/marge packaging/
+          useradd -m builder
+          chown -R builder packaging
+          cd packaging
+          # Chaque publication est une version plus récente pour pacman.
+          sed -i "s/^pkgrel=.*/pkgrel=$GITHUB_RUN_NUMBER/" PKGBUILD
+          su builder -c "makepkg --nodeps"
+          cp marge-*-x86_64.pkg.tar.zst marge-x86_64.pkg.tar.zst
+      - name: Publier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config --global --add safe.directory "$PWD"
+          tag="v0.1.0-${GITHUB_RUN_NUMBER}"
+          gh release create "$tag" packaging/marge-x86_64.pkg.tar.zst install-marge.sh \
+            --target "$GITHUB_SHA" --title "Marge $tag" --generate-notes --latest

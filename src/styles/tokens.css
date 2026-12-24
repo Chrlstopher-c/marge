@@ -1,0 +1,68 @@
+/* La copie : un bureau, des feuilles, une marge rouge, des remarques à la main. */
+:root {
+  --title: "Fraunces Variable", Georgia, serif;
+  --ui: "Instrument Sans Variable", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --hand: "Caveat", cursive;
+  --text: var(--title);
+  --size: 17px;
+  --ease: cubic-bezier(0.2, 0.75, 0.2, 1);
+  --r-s: 8px;
+  --r-m: 10px;
+  --r-l: 14px;
+  --r-xl: 18px;
+}
+:root[data-font="sans"] { --text: var(--ui); }
+:root[data-font="mono"] { --text: var(--mono); }
+
+:root,
+:root[data-theme="jour"] {
+  color-scheme: light;
+  --desk: #f0ede5;
+  --sheet: #fdfcf8;
+  --raised: #ffffff;
+  --ink: #1c2340;
+  --on-ink: #fdfcf8;
+  --ink-2: #454c6d;
+  --muted: #7d8199;
+  --faint: #aeb0bf;
+  --line: rgb(40 36 20 / 0.09);
+  --line-2: rgb(40 36 20 / 0.17);
+  --hover: rgb(28 35 64 / 0.055);
+  --hover-2: rgb(28 35 64 / 0.09);
+  --rule: rgb(62 108 190 / 0.12);
+  --margin-line: rgb(217 54 79 / 0.55);
+  --red: #cc2b45;
+  --amber: #a35f00;
+  --blue: #2563d9;
+  --green: #0c8a62;
+  --selection: rgb(62 108 220 / 0.2);
+  --shadow-1: 0 1px 2px rgb(60 48 20 / 0.06);
+  --shadow-2: 0 1px 2px rgb(60 48 20 / 0.05), 0 8px 24px -8px rgb(60 48 20 / 0.14);
+  --shadow-3: 0 2px 6px rgb(60 48 20 / 0.07), 0 20px 48px -14px rgb(60 48 20 / 0.28);
+}
+:root[data-theme="nuit"] {
+  color-scheme: dark;
+  --desk: #0c0d10;
+  --sheet: #16181e;
+  --raised: #1f222b;
+  --ink: #ecebe6;
+  --on-ink: #14161b;
+  --ink-2: #c3c5d0;
+  --muted: #8b8fa1;
+  --faint: #565b6c;
+  --line: rgb(255 255 255 / 0.07);
+  --line-2: rgb(255 255 255 / 0.14);
+  --hover: rgb(255 255 255 / 0.055);
+  --hover-2: rgb(255 255 255 / 0.1);
+  --rule: rgb(120 160 255 / 0.085);
+  --margin-line: rgb(255 77 106 / 0.42);
+  --red: #ff4d6a;
+  --amber: #f0a030;
+  --blue: #4a9eff;
+  --green: #00c781;
+  --selection: rgb(74 158 255 / 0.28);
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-2: 0 10px 28px -10px rgb(0 0 0 / 0.6);
+  --shadow-3: 0 24px 56px -14px rgb(0 0 0 / 0.75), 0 2px 8px rgb(0 0 0 / 0.4);
+}
